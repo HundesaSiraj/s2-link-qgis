@@ -91,6 +91,8 @@ class TimeSeriesChart(QWidget):
         self.canvas.mpl_connect('button_press_event', self._press)
         self.canvas.mpl_connect('button_release_event', self._release)
         self.canvas.mpl_connect('figure_leave_event', lambda _e: self._hide_tip())
+        self.canvas.mpl_connect('resize_event', self._fit_legend)
+        self._n_legend, self._ybase = 0, None
         self._drag = None
         self._points = []          # (x_num, y, row, key) of the drawn points, for hover
         self._full_xlim = None
@@ -127,6 +129,7 @@ class TimeSeriesChart(QWidget):
         ax = self.ax
         xlim = ax.get_xlim() if keep_xlim else None
         ax.clear()
+        self._n_legend, self._ybase = 0, None
         self._points = []
         self._cursor = self._tip = None
         vis = self._visible_keys()
@@ -185,16 +188,14 @@ class TimeSeriesChart(QWidget):
         ax.set_ylabel((f'{vis[0]}, area mean' if single else 'Index value, area mean'), fontsize=8,
                       color=style.MUTED)
         n_series = len(vis) + (1 if single and self.band.isChecked() else 0) + (1 if skipped else 0)
-        if len(vis) > 1 or n_series > 1:
-            ax.legend(loc='upper left', fontsize=7.5, frameon=False,
-                      ncol=min(4, n_series), handlelength=1.4, columnspacing=1.0, borderaxespad=0)
+        self._n_legend = n_series if (len(vis) > 1 or n_series > 1) else 0
         if self.title and self.large:
             ax.set_title(self.title, fontsize=10, color=style.INK, loc='left', fontfamily=FONT, pad=8)
         pad = dt.timedelta(days=4)
         self._full_xlim = (mdates.date2num(min(xs_all) - pad), mdates.date2num(max(xs_all) + pad))
         ax.set_xlim(xlim if xlim else self._full_xlim)
-        ymin, ymax = ax.get_ylim()                         # headroom for the legend
-        ax.set_ylim(ymin, ymax + 0.18 * (ymax - ymin))
+        self._ybase = ax.get_ylim()
+        self._fit_legend()
         self._vline = ax.axvline(self._full_xlim[0], color=style.MUTED, linewidth=0.8, linestyle='--', visible=False)
         self._cursor = ax.axvline(self._full_xlim[0], color=style.INK, linewidth=1.3, alpha=0.55, visible=False,
                                   zorder=4)
@@ -204,6 +205,31 @@ class TimeSeriesChart(QWidget):
                                 bbox={'boxstyle': 'round,pad=0.4', 'fc': style.NOTE, 'ec': style.LINE}, zorder=10,
                                 visible=False, multialignment='left')
         self.canvas.draw_idle()
+
+    def _fit_legend(self, _event=None):
+        """Legend in as few rows as fit the plot's width (a narrow dock wraps it). It is kept out of the layout
+        engine: a legend wider than the free space would otherwise collapse the plot to nothing."""
+        ax = self.ax
+        n = getattr(self, '_n_legend', 0)
+        if not n or not getattr(self, '_ybase', None):
+            return
+        renderer = self.canvas.get_renderer()
+        avail = ax.get_window_extent(renderer).width
+        if avail < 50:                                     # first draw / collapsed: estimate from the figure
+            avail = self.fig.bbox.width * 0.82
+        ncol = min(4, n)
+        while True:
+            leg = ax.legend(loc='upper left', fontsize=7.5, frameon=False, ncol=ncol, handlelength=1.4,
+                            columnspacing=1.0, borderaxespad=0)
+            leg.set_in_layout(False)
+            if ncol == 1 or leg.get_window_extent(renderer).width <= avail:
+                break
+            ncol -= 1
+        rows = -(-n // ncol)
+        ymin, ymax = self._ybase                           # headroom for the legend rows
+        ax.set_ylim(ymin, ymax + (0.18 + 0.14 * (rows - 1)) * (ymax - ymin))
+        if _event is not None:
+            self.canvas.draw_idle()
 
     # ---- interaction -----------------------------------------------------------------------------------------
     def _hide_tip(self):
