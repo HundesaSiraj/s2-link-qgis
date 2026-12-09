@@ -2,7 +2,7 @@
 name=S2 Link
 qgisMinimumVersion=3.34
 qgisMaximumVersion=3.99
-version=1.0.0
+version=1.0.1
 author=Hundesa Siraj Mohammed
 email=hundesiraj65@gmail.com
 
@@ -28,7 +28,9 @@ icon=icon.png
 category=Raster
 tags=sentinel-2,sentinel,earth engine,google earth engine,remote sensing,spectral indices,ndvi,ndwi,mndwi,water,vegetation,drought,time series,animation,cloud optimized geotiff
 
-changelog=1.0.0
+changelog=1.0.1
+    - Fixed: the time-series chart could collapse to a thin strip in a narrow panel; the legend now wraps onto more rows.
+    1.0.0
     - First public release.
     - Period and seasonal composites, single acquisitions with merging, area time series with chart and Excel/CSV, map animation with offline frames.
     - Cloud Score+ masking with optional SCL classes; light Cloud-Optimised GeoTIFF outputs with style files and a GeoPackage run catalogue.

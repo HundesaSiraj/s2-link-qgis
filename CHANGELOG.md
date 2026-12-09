@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 (2026-12-09)
 
 - Fixed: in a narrow panel the time-series chart could collapse to a thin strip at the left when its legend was
   wider than the plot. The legend now wraps onto more rows and can no longer squeeze the chart.
