@@ -70,7 +70,10 @@ class TimeSeriesChart(QWidget):
         lay.addLayout(row)
 
         self.fig = Figure(figsize=(5, 3.4 if large else 2.6), dpi=100, facecolor=style.WHITE)
-        self.fig.set_layout_engine('constrained')
+        if hasattr(self.fig, 'set_layout_engine'):         # matplotlib 3.6+
+            self.fig.set_layout_engine('constrained')
+        else:                                              # matplotlib 3.5 (QGIS 3.34 on Windows)
+            self.fig.set_constrained_layout(True)
         self.canvas = _Canvas(self.fig, wheel_needs_ctrl=not large)
         self.canvas.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.canvas.setMinimumHeight(420 if large else 250)

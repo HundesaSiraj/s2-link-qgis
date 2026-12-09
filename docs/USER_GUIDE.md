@@ -1,4 +1,4 @@
-# S2 Link user guide (version 1.0.1)
+# S2 Link user guide (version 1.0.2)
 
 S2 Link works in one docked panel. At the top you connect to Earth Engine; below it, four steps lead from an area
 to finished maps, charts and tables. You can go back to any step at any time.

@@ -35,6 +35,6 @@ def write_xlsx(path, rows, columns, kinds, sheet='timeseries'):
     opts.layerName = sheet
     ctx = QgsProject.instance().transformContext()
     err, msg, _new, _lyr = QgsVectorFileWriter.writeAsVectorFormatV3(lyr, path, ctx, opts)
-    if err != QgsVectorFileWriter.NoError:
+    if err != QgsVectorFileWriter.WriterError.NoError:
         raise RuntimeError(f'Could not write {os.path.basename(path)}: {msg}')
     return path

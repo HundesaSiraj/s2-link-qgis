@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 (2026-12-09)
+
+- Qt6 / QGIS 4 compatibility: two QGIS enums (`QgsVectorFileWriter.WriterError`, the polygon layer filter) are
+  written in their fully scoped form, as reported by the plugins.qgis.org Qt6 check.
+- Fixed: the time-series chart did not open on QGIS 3.34, whose matplotlib (3.5) has no `set_layout_engine`.
+
 ## 1.0.1 (2026-12-09)
 
 - Fixed: in a narrow panel the time-series chart could collapse to a thin strip at the left when its legend was

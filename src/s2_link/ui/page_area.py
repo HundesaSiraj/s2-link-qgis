@@ -22,9 +22,9 @@ FILE_FILTER = 'Vector files (*.shp *.gpkg *.geojson *.json *.kml *.kmz *.fgb *.g
 
 def _polygon_filter():
     try:
-        return Qgis.LayerFilter.PolygonLayer
+        return Qgis.LayerFilter.PolygonLayer                     # QGIS 3.34+ and 4
     except AttributeError:
-        return QgsMapLayerProxyModel.PolygonLayer
+        return QgsMapLayerProxyModel.Filter.PolygonLayer
 
 
 def _card():

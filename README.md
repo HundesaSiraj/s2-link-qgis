@@ -8,7 +8,7 @@ Period and seasonal composites · single acquisitions · area time series with c
 <p align="center">
 <img alt="QGIS" src="https://img.shields.io/badge/QGIS-3.34%2B-589632">
 <img alt="Licence" src="https://img.shields.io/badge/licence-GPL--2.0--or--later-1565C0">
-<img alt="Version" src="https://img.shields.io/badge/version-1.0.1-F7941D">
+<img alt="Version" src="https://img.shields.io/badge/version-1.0.2-F7941D">
 </p>
 
 S2 Link computes Sentinel-2 spectral indices in **Google Earth Engine** and brings the results into QGIS as light
@@ -59,7 +59,7 @@ data 2024, processed in Google Earth Engine.</sub></p>
 ## Installation
 
 - **From QGIS:** *Plugins → Manage and Install Plugins…*, search for **S2 Link**, then *Install*.
-- **From a zip:** download `s2_link-1.0.1.zip` from the [releases](https://github.com/HundesaSiraj/s2-link-qgis/releases),
+- **From a zip:** download `s2_link-1.0.2.zip` from the [releases](https://github.com/HundesaSiraj/s2-link-qgis/releases),
   then *Plugins → Manage and Install Plugins… → Install from ZIP*.
 
 ## Quick start
