@@ -1,0 +1,21 @@
+# Allow-list: only the public parts of the project are tracked.
+/*
+!/.gitignore
+!/.github/
+!/README.md
+!/CHANGELOG.md
+!/LICENSE
+!/src/
+!/tools/
+!/docs/
+/docs/*
+!/docs/USER_GUIDE.md
+!/docs/images/
+
+# never
+__pycache__/
+*.pyc
+*.qgz
+*.qgs
+*.aux.xml
+.env

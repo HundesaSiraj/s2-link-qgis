@@ -1,0 +1,39 @@
+[general]
+name=S2 Link
+qgisMinimumVersion=3.34
+qgisMaximumVersion=3.99
+version=1.0.0
+author=Hundesa Siraj Mohammed
+email=hundesiraj65@gmail.com
+
+description=Sentinel-2 spectral indices from Google Earth Engine: period and seasonal composites, single acquisitions and area time series with chart, map animation and Excel/CSV tables, as light Cloud-Optimised GeoTIFFs.
+
+about=S2 Link computes Sentinel-2 spectral indices in Google Earth Engine and brings the results into QGIS, ready for water-resource, vegetation and land monitoring.
+    Features:
+    - Area of interest from a layer, a file (GeoPackage, shapefile, GeoJSON, KML) or drawn on the map; areas in km² in the area's UTM zone.
+    - 16 indices in groups (water, vegetation, water quality, moisture and drought, land and fire): NDWI, MNDWI, AWEI (2), NDVI, SAVI, MSAVI2, EVI, GNDVI, NDRE, NDTI, NDCI, NDMI, NBR, NDBI, BSI, with presets.
+    - Period composites (median, mean, min, max, p10, p90), seasonal composites (any months, one map per year or pooled; seasons crossing New Year belong to the start year), single acquisitions with a date table (area cover, cloud, usable share) and merging of two or three dates, with the part each date covers drawn on the map.
+    - Time series of the area (mean, median, standard deviation, p10, p90 per date or per month): interactive chart (hover, zoom, pan, PNG) and Excel/CSV tables.
+    - Time animation on the map synced with the chart: live Earth Engine tiles, or frames saved for offline use.
+    - Cloud masking with Cloud Score+ (Scene Classification fallback, optional SCL classes) and a maximum cloud cover over the area.
+    - Light outputs: compressed Cloud-Optimised GeoTIFFs (Int16 scaled by default), style files, metadata with the data credit, and a run catalogue in a GeoPackage per area.
+    Requirements: a Google account with Earth Engine access and your own Google Cloud project (free for non-commercial use; you type your project ID, nothing is pre-filled), and the official "Google Earth Engine" QGIS plugin, which provides the Earth Engine Python library. Earth Engine's terms apply: non-commercial use unless your Cloud project is registered for commercial use.
+    Data: contains modified Copernicus Sentinel data, processed in Google Earth Engine.
+    Quick start: open S2 Link from the toolbar, type your Cloud project ID and connect, choose the area, the indices and the mode, then Run. The user guide is in the GitHub repository.
+
+homepage=https://github.com/HundesaSiraj/s2-link-qgis
+tracker=https://github.com/HundesaSiraj/s2-link-qgis/issues
+repository=https://github.com/HundesaSiraj/s2-link-qgis
+icon=icon.png
+category=Raster
+tags=sentinel-2,sentinel,earth engine,google earth engine,remote sensing,spectral indices,ndvi,ndwi,mndwi,water,vegetation,drought,time series,animation,cloud optimized geotiff
+
+changelog=1.0.0
+    - First public release.
+    - Period and seasonal composites, single acquisitions with merging, area time series with chart and Excel/CSV, map animation with offline frames.
+    - Cloud Score+ masking with optional SCL classes; light Cloud-Optimised GeoTIFF outputs with style files and a GeoPackage run catalogue.
+
+experimental=False
+deprecated=False
+hasProcessingProvider=no
+plugin_dependencies=Google Earth Engine

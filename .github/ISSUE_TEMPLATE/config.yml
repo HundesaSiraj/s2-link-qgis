@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Earth Engine access and quotas
+    url: https://developers.google.com/earth-engine/guides/access
+    about: Questions about getting Earth Engine access or Cloud projects.

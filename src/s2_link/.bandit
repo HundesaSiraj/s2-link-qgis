@@ -1,0 +1,5 @@
+[bandit]
+# Read by the plugins.qgis.org scan.
+# B310 (urllib urlopen): core/export.py downloads the GeoTIFF tiles that Earth Engine prepares for the user's own
+# request. Only https:// addresses are accepted (checked before the call), so file:// or custom schemes are refused.
+skips = B310

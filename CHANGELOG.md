@@ -1,0 +1,21 @@
+# Changelog
+
+## 1.0.0 (2026-12-09)
+
+First public release.
+
+- Area of interest from a layer, a file or drawn on the map; area in km² in its UTM zone; one folder and
+  GeoPackage catalogue per area.
+- 16 Sentinel-2 indices in five groups (water, vegetation, water quality, moisture and drought, land and fire),
+  with presets.
+- Period composites (median, mean, min, max, p10, p90) with an optional clear-day count map.
+- Seasonal composites: any months, one map per year or pooled; wrap-around seasons belong to the start year;
+  incomplete seasons skipped by default.
+- Single acquisitions: date table (cover, cloud, usable share), merging of up to three dates, coverage drawn on
+  the map.
+- Area time series (mean, median, std, p10, p90 per date or per month) with an interactive chart and Excel/CSV
+  tables.
+- Map animation synced with the chart; live Earth Engine tiles or frames saved for offline use.
+- Cloud Score+ masking with Scene Classification fallback and optional SCL classes; maximum cloud cover measured
+  over the area.
+- Cloud-Optimised GeoTIFF outputs (Int16 scaled by default) with QGIS style files and full metadata.

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- S2 Link: a Sentinel-2 satellite over an index map (lake, fields, bare soil) with the area-mean
+       time series; the orange point is the selected date. DSS Link family: blue tile, white series, orange mark. -->
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#1565c0"/>
+  <rect x="22" y="22" width="9" height="9" fill="#2e7d32"/>
+  <rect x="31" y="22" width="9" height="9" fill="#7cb342"/>
+  <rect x="40" y="22" width="9" height="9" fill="#c5e1a5"/>
+  <rect x="49" y="22" width="9" height="9" fill="#7cb342"/>
+  <rect x="22" y="31" width="9" height="9" fill="#7cb342"/>
+  <rect x="31" y="31" width="9" height="9" fill="#64b5f6"/>
+  <rect x="40" y="31" width="9" height="9" fill="#1e88e5"/>
+  <rect x="49" y="31" width="9" height="9" fill="#c5e1a5"/>
+  <rect x="22" y="40" width="9" height="9" fill="#ffe0b2"/>
+  <rect x="31" y="40" width="9" height="9" fill="#1e88e5"/>
+  <rect x="40" y="40" width="9" height="9" fill="#64b5f6"/>
+  <rect x="49" y="40" width="9" height="9" fill="#7cb342"/>
+  <rect x="22" y="49" width="9" height="9" fill="#ffe0b2"/>
+  <rect x="31" y="49" width="9" height="9" fill="#ffe0b2"/>
+  <rect x="40" y="49" width="9" height="9" fill="#c5e1a5"/>
+  <rect x="49" y="49" width="9" height="9" fill="#2e7d32"/>
+  <rect x="22" y="22" width="36" height="36" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <polyline points="11,52 20,45 28,49 37,36 46,40 55,29" fill="none" stroke="#1565c0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="11,52 20,45 28,49 37,36 46,40 55,29" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="37" cy="36" r="5.2" fill="#f7941d" stroke="#ffffff" stroke-width="2.2"/>
+  <g transform="translate(18 17) rotate(-35) scale(0.95)">
+    <rect x="-14" y="-4.5" width="9" height="9" rx="1" fill="#90caf9" stroke="#ffffff" stroke-width="1.8"/>
+    <rect x="5" y="-4.5" width="9" height="9" rx="1" fill="#90caf9" stroke="#ffffff" stroke-width="1.8"/>
+    <rect x="-4" y="-5.5" width="8" height="11" rx="1.8" fill="#ffffff"/>
+  </g>
+</svg>
