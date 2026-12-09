@@ -19,8 +19,9 @@ monitoring. Everything happens in one docked panel, in four steps: **area → in
 <img src="docs/images/map_mndwi_composite.png" width="48%" alt="MNDWI median composite, summer 2024">
 <img src="docs/images/map_ndvi_composite.png" width="48%" alt="NDVI median composite, summer 2024">
 </p>
-<p align="center"><sub>MNDWI (left) and NDVI (right) median composites of June–August 2024 over the Mosul Dam
-reservoir, Iraq. Contains modified Copernicus Sentinel data 2024, processed in Google Earth Engine.</sub></p>
+<p align="center"><sub>MNDWI (left) and NDVI (right) median composites of June–August 2024 over the south shore of
+Lake Garda, northern Italy (Sirmione, Peschiera del Garda and the Mincio river). Contains modified Copernicus Sentinel
+data 2024, processed in Google Earth Engine.</sub></p>
 
 ## Features
 
