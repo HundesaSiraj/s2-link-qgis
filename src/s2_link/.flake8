@@ -1,3 +1,0 @@
-[flake8]
-# Read by the plugins.qgis.org scan. The code uses 120-character lines; everything else is the flake8 default.
-max-line-length = 120

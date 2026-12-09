@@ -1,6 +1,7 @@
 # Allow-list: only the public parts of the project are tracked.
 /*
 !/.gitignore
+!/.flake8
 !/.github/
 !/README.md
 !/CHANGELOG.md

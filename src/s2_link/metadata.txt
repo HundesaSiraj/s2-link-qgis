@@ -2,7 +2,7 @@
 name=S2 Link
 qgisMinimumVersion=3.34
 qgisMaximumVersion=3.99
-version=1.0.2
+version=1.0.3
 author=Hundesa Siraj Mohammed
 email=hundesiraj65@gmail.com
 
@@ -28,7 +28,9 @@ icon=icon.png
 category=Raster
 tags=sentinel-2,sentinel,earth engine,google earth engine,remote sensing,spectral indices,ndvi,ndwi,mndwi,water,vegetation,drought,time series,animation,cloud optimized geotiff
 
-changelog=1.0.2
+changelog=1.0.3
+    - Downloads use an https-only connection; the package no longer ships scanner configuration files.
+    1.0.2
     - Qt6 / QGIS 4 compatibility: two QGIS enums written in their fully scoped form.
     - Fixed: the time-series chart did not open on QGIS 3.34 (older matplotlib).
     1.0.1

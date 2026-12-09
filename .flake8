@@ -1,0 +1,3 @@
+[flake8]
+# Development setting only (not shipped in the plugin zip): the code uses 120-character lines.
+max-line-length = 120

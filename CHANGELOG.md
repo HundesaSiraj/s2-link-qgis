@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 (2026-12-09)
+
+- Earth Engine downloads go through an opener that can only use https (no `file://`, `ftp://` or plain `http://`).
+- The plugin package no longer contains scanner configuration files (`.bandit`, `.flake8`); it passes the
+  plugins.qgis.org checks with their standard rules.
+
 ## 1.0.2 (2026-12-09)
 
 - Qt6 / QGIS 4 compatibility: two QGIS enums (`QgsVectorFileWriter.WriterError`, the polygon layer filter) are

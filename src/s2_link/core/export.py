@@ -95,7 +95,7 @@ def _fetch(url, path, check_cancel=None):
         if check_cancel:
             check_cancel()
         try:
-            with urllib.request.urlopen(url, timeout=600) as r, open(path, 'wb') as f:
+            with _https_opener().open(url, timeout=600) as r, open(path, 'wb') as f:
                 while True:
                     chunk = r.read(1 << 20)
                     if not chunk:
@@ -110,6 +110,16 @@ def _fetch(url, path, check_cancel=None):
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             last = e
     raise RuntimeError(f'Earth Engine download failed after retries: {last}')
+
+
+def _https_opener():
+    """A URL opener that can only speak https (no file://, ftp:// or plain http:// handler is installed)."""
+    o = urllib.request.OpenerDirector()
+    for h in (urllib.request.ProxyHandler(), urllib.request.HTTPSHandler(), urllib.request.UnknownHandler(),
+              urllib.request.HTTPDefaultErrorHandler(), urllib.request.HTTPRedirectHandler(),
+              urllib.request.HTTPErrorProcessor()):
+        o.add_handler(h)
+    return o
 
 
 def download(ee, img, epsg, px, bbox_utm, bytes_per_px, workdir, check_cancel=None, progress=None):

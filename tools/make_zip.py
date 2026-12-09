@@ -90,6 +90,9 @@ def check():
         for f in files:
             full = os.path.join(dirpath, f)
             rel = os.path.relpath(full, ROOT)
+            if f in ('.bandit', '.flake8', '.secrets.baseline', 'setup.cfg', 'pyproject.toml', 'tox.ini'):
+                errors.append(f'{rel}: scanner config file in the package (plugins.qgis.org blocked versions '
+                              'with them; keep tool settings at the repository root)')
             if f.endswith(('.pyc', '.pyo')):
                 continue
             if os.path.getsize(full) > MAX_FILE:
